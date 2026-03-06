@@ -20,6 +20,26 @@ export default {
       });
   },
 };
+
+// Получаем токен
+axios
+  .post("http://localhost:8000/api/token/", {
+    username: "dauren",
+    password: "daurenchik306",
+  })
+  .then((response) => {
+    const token = response.data.access;
+    // Теперь можно отправлять запросы с этим токеном
+    axios
+      .get("http://localhost:8000/api/todos/", {
+        headers: {
+          Authorization: `Bearer ${token}`, // Передаём токен в заголовке
+        },
+      })
+      .then((response) => {
+        // обработка ответа
+      });
+  });
 </script>
 
 <template>
